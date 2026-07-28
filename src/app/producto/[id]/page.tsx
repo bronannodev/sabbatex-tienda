@@ -10,6 +10,11 @@ import { Product } from "@/types/database";
 export const revalidate = 300;
 
 export async function generateStaticParams() {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    console.warn("Supabase env variables are missing during build. Skipping static page generation.");
+    return [];
+  }
+
   const supabase = createPublicClient();
   const { data } = await supabase
     .from("products")
