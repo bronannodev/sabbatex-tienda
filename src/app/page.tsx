@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { LocationMap } from "@/components/location-map";
 import { InstagramReelSection } from "@/components/instagram-reel";
+import { ProjectsGrid } from "@/components/projects-grid";
 
 export const revalidate = 300; // Cache ISR de 5 minutos para cero consumo de Egress en visitas repetidas
 
@@ -22,45 +23,41 @@ export default async function HomePage() {
 
   const fabCards = [
     {
-      title: "Cortinas Roller EJEMPLO 1",
-      desc: "Descripcion 1",
-      img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1000&auto=format&fit=crop",
+      title: "Cortinas Sistema Europeo",
+      desc: "Cortinados textiles confeccionados a medida, con sistemas de cabezales y rieles de alta durabilidad.",
+      img: "/fabcards/Cortina textil sistema europeo.webp",
       link: "/productos",
     },
     {
-      title: "Toldos EJEMPLO 2",
-      desc: "Descripcion 2",
-      img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop",
+      title: "Cortinas Roller Sunscreen & Blackout",
+      desc: "Control térmico, lumínico y privacidad absoluta con tejidos técnicos premium de fácil mantenimiento.",
+      img: "/fabcards/Cortinas sistema Roller Sun Screen.webp",
       link: "/productos",
     },
     {
-      title: "Cerramientos EJEMPLO 3",
-      desc: "Descripcion 3",
-      img: "https://images.unsplash.com/photo-1540518614846-7ede433c517a?q=80&w=1000&auto=format&fit=crop",
+      title: "Toldos de Brazos Invisibles",
+      desc: "Sistemas proyectantes y rebatibles en lona acrílica de excelente resistencia para patios, terrazas y comercios.",
+      img: "/fabcards/Toldos brazos invisibles.webp",
       link: "/productos",
     },
   ];
 
   const projectList = [
     {
-      title: "Residencia San Isidro — Roller Blackout Motorizadas",
-      desc: "Instalación de cortinas automatizadas para ventanales de doble altura.",
-      img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1000&auto=format&fit=crop",
+      alt: "Trabajo realizado de cerramientos y toldos por Sabbatex",
+      img: "/trabajos/Trabajos1.webp",
     },
     {
-      title: "Terraza Corporativa Puerto Madero — Toldos Proyectantes Soltis",
-      desc: "Protección solar para terraza corporativa con sensor automático.",
-      img: "https://images.unsplash.com/photo-1540518614846-7ede433c517a?q=80&w=1000&auto=format&fit=crop",
+      alt: "Instalación de cortinas y control solar por Sabbatex",
+      img: "/trabajos/Trabajos2.webp",
     },
     {
-      title: "Galería Exterior Pilar Nord — Cerramientos de Vinilo Náutico",
-      desc: "Acondicionamiento térmico de galería exterior para uso todo el año.",
-      img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000&auto=format&fit=crop",
+      alt: "Confección e instalación de toldos a medida por Sabbatex",
+      img: "/trabajos/Trabajos3.webp",
     },
     {
-      title: "Hotel Boutique Recoleta — Cortinados Ignífugos a Medida",
-      desc: "Confección y montado de cortinados textiles ignífugos.",
-      img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1000&auto=format&fit=crop",
+      alt: "Proyecto de arquitectura textil y protección solar por Sabbatex",
+      img: "/trabajos/Trabajos4.webp",
     },
   ];
 
@@ -123,6 +120,28 @@ export default async function HomePage() {
       </section>
 
       <main className="flex-1 space-y-28 page-transition">
+        {/* PRESENTACIÓN DE LA EMPRESA (SUTIL & EDITORIAL) */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-8 pt-10 text-center space-y-5">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#625e54]">
+            Sobre Nosotros
+          </span>
+          
+          <h2 className="font-serif text-2xl sm:text-4xl font-medium text-[#1b1c1b] leading-tight max-w-3xl mx-auto">
+            Transformamos tus espacios con diseño, confort y calidad a medida
+          </h2>
+          
+          <p className="text-sm sm:text-base text-[#444748] leading-relaxed max-w-2xl mx-auto">
+            En <strong>Sabbatex</strong> somos fabricantes de cortinas y sistemas de protección solar, creando soluciones a medida para hogares, oficinas y comercios.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-xs font-mono uppercase tracking-wider text-[#625e54]">
+            <span>• Cortinas Roller</span>
+            <span>• Cortinados Textiles</span>
+            <span>• Toldos de Exterior</span>
+            <span>• Cerramientos</span>
+          </div>
+        </section>
+
         {/* 2. SECCIÓN: LO QUE FABRICAMOS (3 TARJETAS CON DIFUMINADO) */}
         <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -156,13 +175,10 @@ export default async function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent group-hover:from-black/95 transition-colors" />
 
                 {/* Contenido flotante con blur */}
-                <div className="relative z-10 space-y-2 text-white bg-white/10 backdrop-blur-md p-5 rounded-xl border border-white/20">
+                <div className="relative z-10 text-white bg-white/10 backdrop-blur-md p-5 rounded-xl border border-white/20">
                   <h3 className="font-serif text-xl font-semibold leading-snug group-hover:text-[#e9e2d4] transition-colors">
                     {card.title}
                   </h3>
-                  <p className="text-xs text-[#c8c6c5] leading-relaxed line-clamp-2">
-                    {card.desc}
-                  </p>
                 </div>
               </Link>
             ))}
@@ -189,31 +205,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {projectList.map((project, idx) => (
-              <div
-                key={idx}
-                className="group bg-white border border-[#e9e8e6] hover:border-[#c4c7c7] rounded-xl overflow-hidden shadow-2xs hover:shadow-lg transition-all duration-500"
-              >
-                <div className="aspect-16/9 overflow-hidden bg-[#f5f3f1]">
-                  <img
-                    src={project.img}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-700"
-                  />
-                </div>
-
-                <div className="p-5 space-y-2">
-                  <h3 className="font-serif text-lg font-semibold text-[#1b1c1b] group-hover:text-[#625e54] transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-[#444748] leading-relaxed">
-                    {project.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ProjectsGrid items={projectList} aspectClass="aspect-16/9" />
         </section>
 
         {/* REEL DE INSTAGRAM DESTACADO EN VIVO */}
