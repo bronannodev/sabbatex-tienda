@@ -3,6 +3,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { getStoreSettings } from "@/app/admin/actions";
 import { InstagramReelSection } from "@/components/instagram-reel";
+import { ProjectsGrid } from "@/components/projects-grid";
 
 export const revalidate = 300;
 
@@ -11,24 +12,28 @@ export default async function ProyectosPage() {
 
   const projects = [
     {
-      title: "Proyecto 1",
-      img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop",
-      desc: "Instalación de cortinas automatizadas para ventanales de doble altura con integración domótica.",
+      alt: "Trabajo realizado de cerramientos y toldos por Sabbatex",
+      img: "/trabajos/Trabajos1.webp",
     },
     {
-      title: "Protecto 2",
-      img: "https://images.unsplash.com/photo-1540518614846-7ede433c517a?q=80&w=1000&auto=format&fit=crop",
-      desc: "Protección solar para terraza corporativa con sensor automático de viento y lluvia.",
+      alt: "Instalación de cortinas y control solar por Sabbatex",
+      img: "/trabajos/Trabajos2.webp",
     },
     {
-      title: "Proyecto 3",
-      img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000&auto=format&fit=crop",
-      desc: "Acondicionamiento térmico de galería exterior para uso durante todo el año.",
+      alt: "Confección e instalación de toldos a medida por Sabbatex",
+      img: "/trabajos/Trabajos3.webp",
     },
     {
-      title: "Proyecto 4",
-      img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1000&auto=format&fit=crop",
-      desc: "Confección y montado de cortinados textiles ignífugos para 24 habitaciones.",
+      alt: "Proyecto de arquitectura textil y protección solar por Sabbatex",
+      img: "/trabajos/Trabajos4.webp",
+    },
+    {
+      alt: "Cortinas y toldos de la línea hogar por Sabbatex",
+      img: "/trabajos/Linea hogar.webp",
+    },
+    {
+      alt: "Toldos de brazos invisibles instalados por Sabbatex",
+      img: "/trabajos/Toldos brazos invisibles 2.webp",
     },
   ];
 
@@ -49,33 +54,7 @@ export default async function ProyectosPage() {
           </p>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((project, idx) => (
-            <div
-              key={idx}
-              className="group bg-white border border-[#e9e8e6] hover:border-[#c4c7c7] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col"
-            >
-              <div className="aspect-16/10 overflow-hidden bg-[#f5f3f1]">
-                <img
-                  src={project.img}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
-                />
-              </div>
-
-              <div className="p-6 space-y-2">
-                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#1b1c1b] group-hover:text-[#625e54] transition-colors">
-                  {project.title}
-                </h3>
-
-                <p className="text-sm text-[#444748] leading-relaxed">
-                  {project.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <ProjectsGrid items={projects} aspectClass="aspect-16/10" />
 
         {/* Sección Reel de Instagram Dinámico */}
         <InstagramReelSection reelUrl={settings?.instagram_reel_url} />

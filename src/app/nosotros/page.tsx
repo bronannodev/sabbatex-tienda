@@ -22,10 +22,10 @@ export default function NosotrosPage() {
               Conocé SABBATEX
             </h1>
             <p className="text-base text-[#444748] leading-relaxed">
-              Somos una empresa argentina con sede en <strong>Saladillo, Buenos Aires</strong>, dedicada a la fabricación, confección y colocación a medida de <strong>cortinas roller (Blackout y Sunscreen)</strong>, <strong>toldos (en lona acrílica)</strong> fijos o rebatibles y <strong>cerramientos de lona cristal</strong> para balcones, galerías o quinchos.
+              En <strong>Sabbatex</strong> somos fabricantes de cortinas y sistemas de protección solar, creando soluciones a medida para hogares, oficinas y comercios desde nuestra sede en <strong>Saladillo, Buenos Aires</strong>.
             </p>
             <p className="text-sm text-[#625e54] leading-relaxed">
-              Trabajamos con materiales de primera calidad: lonas plásticas, lona cristal y telas para cortinado. Brindamos asesoramiento personalizado y presupuestos sin cargo.
+              Transformamos tus espacios con diseño, confort y calidad a medida. Nos especializamos en la fabricación e instalación de cortinas roller (Blackout y Screen), cortinados textiles en todos los estilos, toldos para exterior y cerramientos en nailon cristal. Brindamos asesoramiento y presupuestos sin cargo.
             </p>
           </div>
 
